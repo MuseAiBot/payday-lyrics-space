@@ -1,0 +1,1337 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>PAYDAY Lyrics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,800;0,900;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #101014;
+        --bg-soft: #17171d;
+        --surface: #1c1c23;
+        --line: #2c2c37;
+        --ink: #f2efe8;
+        --ink-soft: #b9b4a8;
+        --ink-faint: #8a8578;
+        --gold: #e8b33c;
+        --gold-deep: #b9821e;
+        --ice: #9fd3e0;
+        --good: #7fc98a;
+        --red: #e06c5a;
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg: #f4f1ea;
+          --bg-soft: #ece8df;
+          --surface: #ffffff;
+          --line: #ddd6c8;
+          --ink: #1b1a17;
+          --ink-soft: #55524a;
+          --ink-faint: #857f71;
+          --gold: #a8740d;
+          --gold-deep: #8a5f08;
+          --ice: #2f6e7e;
+          --good: #2e7a3c;
+          --red: #b03a28;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Archivo", system-ui, -apple-system, sans-serif;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px 72px; }
+      a { color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+      a:hover { color: var(--gold-deep); }
+
+      header { padding: 44px 0 8px; }
+      .kicker {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+        color: var(--gold); margin: 0 0 10px;
+      }
+      h1 {
+        font-size: clamp(52px, 11vw, 96px);
+        font-weight: 900; letter-spacing: -0.02em; line-height: .95;
+        margin: 0;
+      }
+      h1 .pay { color: var(--gold); }
+      .sub {
+        font-size: clamp(17px, 2.6vw, 21px);
+        color: var(--ink-soft); max-width: 640px; margin: 16px 0 0;
+      }
+      .sub strong { color: var(--ink); font-weight: 600; }
+
+      .specs {
+        display: grid; grid-template-columns: repeat(3, 1fr);
+        gap: 1px; background: var(--line); border: 1px solid var(--line);
+        border-radius: var(--radius); overflow: hidden; margin: 28px 0 0;
+      }
+      .spec { background: var(--surface); padding: 14px 16px; }
+      .spec .k {
+        font-family: "IBM Plex Mono", monospace; font-size: 11px;
+        letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); margin: 0 0 4px;
+      }
+      .spec .v { font-size: 19px; font-weight: 800; margin: 0; }
+      .spec .v small { font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+
+      .beat-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 8px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        font: 600 14px "Archivo", sans-serif; padding: 10px 16px; border-radius: 999px;
+        cursor: pointer; text-decoration: none;
+      }
+      .btn:hover { border-color: var(--gold); color: var(--ink); }
+      .btn.solid { background: var(--gold); border-color: var(--gold); color: #171106; }
+      .btn.solid:hover { background: var(--gold-deep); border-color: var(--gold-deep); color: #fff8ea; }
+      .btn[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+      .btn.solid[aria-pressed="true"] { color: #171106; }
+
+      /* ---------- Rule banner ---------- */
+      .rule {
+        margin-top: 26px; border: 1px solid color-mix(in srgb, var(--red) 55%, var(--line));
+        background: color-mix(in srgb, var(--red) 10%, var(--surface));
+        border-radius: var(--radius); padding: 18px 20px;
+      }
+      .rule h2 { font-size: 19px; font-weight: 900; margin: 0 0 6px; }
+      .rule p { font-size: 14.5px; color: var(--ink-soft); margin: 0 0 8px; }
+      .rule p:last-child { margin-bottom: 0; }
+      .rule strong { color: var(--ink); }
+      .rule .fam { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--ink); }
+
+      /* ---------- Toolbar ---------- */
+      .toolbar {
+        position: sticky; top: 0; z-index: 20;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        margin: 30px -20px 0; padding: 12px 20px;
+        border-bottom: 1px solid var(--line);
+      }
+      .toolbar .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .toolbar .lbl {
+        font-family: "IBM Plex Mono", monospace; font-size: 11px;
+        letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint);
+        margin-right: 2px;
+      }
+      .chip {
+        font: 600 13px "Archivo", sans-serif; color: var(--ink-soft);
+        background: transparent; border: 1px solid var(--line); border-radius: 999px;
+        padding: 7px 13px; cursor: pointer; text-decoration: none; white-space: nowrap;
+      }
+      .chip:hover { color: var(--ink); border-color: var(--gold); }
+      .chip.active { background: var(--gold); border-color: var(--gold); color: #171106; }
+      .chip .t { font-family: "IBM Plex Mono", monospace; font-size: 11px; opacity: .75; margin-right: 5px; }
+      .switches { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+      .switches .btn { padding: 7px 13px; font-size: 13px; }
+      .copied { font-size: 13px; color: var(--good); font-weight: 600; align-self: center; }
+
+      /* ---------- Structure map ---------- */
+      .map { margin-top: 34px; }
+      .map h2, .section-head {
+        font-size: 13px; font-family: "IBM Plex Mono", monospace; font-weight: 600;
+        letter-spacing: .14em; text-transform: uppercase; color: var(--ink-faint); margin: 0 0 12px;
+      }
+      .mapbar { display: flex; gap: 3px; height: 46px; }
+      .mapbar a {
+        position: relative; display: block; background: var(--surface);
+        border: 1px solid var(--line); border-radius: 8px; text-decoration: none;
+        min-width: 0; overflow: hidden;
+      }
+      .mapbar a:hover { border-color: var(--gold); }
+      .mapbar a.hook { background: color-mix(in srgb, var(--gold) 22%, var(--surface)); border-color: color-mix(in srgb, var(--gold) 45%, var(--line)); }
+      .mapbar a span {
+        position: absolute; left: 8px; bottom: 6px;
+        font-family: "IBM Plex Mono", monospace; font-size: 10px; letter-spacing: .06em;
+        color: var(--ink-soft); white-space: nowrap;
+      }
+      .mapbar a.hook span { color: var(--ink); font-weight: 600; }
+      .map-note { font-size: 13.5px; color: var(--ink-soft); margin: 12px 0 0; max-width: 700px; }
+
+      /* ---------- Lyric sections ---------- */
+      section.song { margin-top: 26px; scroll-margin-top: 130px; }
+      .card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 26px 26px 22px;
+      }
+      .card.hook-card { border-color: color-mix(in srgb, var(--gold) 55%, var(--line)); }
+      .card-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; margin-bottom: 4px; }
+      .card-top h2 { font-size: 24px; font-weight: 900; letter-spacing: -0.01em; margin: 0; }
+      .time {
+        font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--gold);
+        border: 1px solid color-mix(in srgb, var(--gold) 50%, var(--line));
+        padding: 2px 9px; border-radius: 999px;
+      }
+      .bars { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--ink-faint); }
+      .mode { font-size: 13px; color: var(--ink-soft); margin: 0 0 18px; }
+      .mode strong { color: var(--ink); }
+      .lyrics { font-size: clamp(16.5px, 2.4vw, 19px); line-height: 1.75; margin: 0; }
+      .lyrics .l { display: block; }
+      .lyrics .gap { display: block; height: 14px; }
+      .adlib { color: var(--gold); font-size: .82em; font-weight: 600; white-space: nowrap; }
+      body.hide-adlibs .adlib { display: none; }
+      .burst { display: block; border-left: 3px solid var(--ice); padding-left: 14px; margin-left: -17px; }
+      .burst-tag {
+        display: inline-block; font-family: "IBM Plex Mono", monospace; font-size: 10.5px;
+        letter-spacing: .1em; text-transform: uppercase; color: var(--ice);
+        border: 1px solid color-mix(in srgb, var(--ice) 55%, var(--line));
+        border-radius: 999px; padding: 1px 8px; margin: 2px 0 6px;
+      }
+      .note {
+        display: none; margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--line);
+        font-size: 14px; color: var(--ink-soft);
+      }
+      body.show-notes .note { display: block; }
+      .note strong { color: var(--ink); }
+      .note p { margin: 0 0 8px; }
+      .note p:last-child { margin-bottom: 0; }
+
+      /* ---------- Blocks / study ---------- */
+      .block { margin-top: 52px; }
+      .block > h2 { font-size: clamp(26px, 4.5vw, 34px); font-weight: 900; letter-spacing: -0.015em; margin: 0 0 8px; }
+      .block > .lede { color: var(--ink-soft); font-size: 16.5px; max-width: 680px; margin: 0 0 22px; }
+      .tech-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+      .tech {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 20px;
+      }
+      .tech h3 { font-size: 17px; font-weight: 800; margin: 0 0 4px; }
+      .tech .who { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin: 0 0 10px; }
+      .tech p { font-size: 14.5px; color: var(--ink-soft); margin: 0 0 10px; }
+      .tech p:last-child { margin-bottom: 0; }
+      .tech .src { font-size: 12.5px; }
+
+      .rank-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 22px; counter-reset: rk; }
+      .rank-list li {
+        display: flex; align-items: baseline; gap: 10px; padding: 9px 2px;
+        border-bottom: 1px solid var(--line); font-size: 15.5px;
+      }
+      .rank-list .n { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--ink-faint); min-width: 22px; }
+      .rank-list .name { font-weight: 700; flex: 1; }
+      .rank-list .c { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--gold); font-weight: 600; }
+      .rank-list .bar { display: block; height: 3px; background: color-mix(in srgb, var(--gold) 65%, var(--line)); border-radius: 2px; margin-top: 5px; }
+
+      .locktable { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+      .locktable th, .locktable td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      .locktable th { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); font-weight: 600; }
+      .locktable td.how { color: var(--ink-soft); }
+      .verdict { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+      .verdict.lock { color: var(--good); }
+      .verdict.pocket { color: var(--ice); }
+      .verdict.switch { color: var(--gold); }
+      .verdict.anti { color: var(--red); }
+
+      .checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+      .checklist li {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        padding: 13px 16px 13px 44px; position: relative; font-size: 15px;
+      }
+      .checklist li::before {
+        content: "✓"; position: absolute; left: 16px; top: 12px;
+        color: var(--good); font-weight: 800;
+      }
+      .checklist li span { color: var(--ink-soft); }
+
+      .caveats { background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+      .caveats h3 { margin: 0 0 10px; font-size: 17px; font-weight: 800; }
+      .caveats ul { margin: 0; padding-left: 20px; color: var(--ink-soft); font-size: 14.5px; display: grid; gap: 7px; }
+
+      .sources { font-size: 14px; color: var(--ink-soft); }
+      .sources li { margin-bottom: 7px; }
+
+      /* ---------- Super Muse login ---------- */
+      .sm-login { padding-top: 22px; }
+      .sm-login [hidden] { display: none !important; }
+      .sm-btn-row { display: flex; gap: 10px; }
+      .sm-btn {
+        flex: 1; display: inline-flex; align-items: center; justify-content: center;
+        background: transparent; border: 1px solid var(--ink-faint); border-radius: 12px;
+        color: var(--ink); font: 800 16px "Archivo", sans-serif; padding: 15px 20px;
+        cursor: pointer; min-height: 52px;
+      }
+      .sm-btn:hover { background: var(--bg-soft); }
+      .sm-btn:active { transform: scale(.98); }
+      .sm-form-wrap { position: relative; }
+      .sm-close {
+        position: absolute; right: 0; top: 0; width: 36px; height: 36px; min-height: 36px;
+        display: flex; align-items: center; justify-content: center; border-radius: 999px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink-soft);
+        cursor: pointer; padding: 0;
+      }
+      .sm-close:hover { color: var(--ink); background: var(--bg-soft); }
+      .sm-form-head { text-align: center; padding: 0 44px; }
+      .sm-form-head h2 { font-size: 26px; font-weight: 900; letter-spacing: -0.01em; margin: 0; }
+      .sm-form-head p { font-size: 14.5px; color: var(--ink-soft); margin: 6px auto 0; max-width: 340px; }
+      .sm-form { margin-top: 24px; display: grid; gap: 16px; }
+      .sm-field label { display: block; font-size: 13.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+      .sm-field label .hint { font-weight: 600; color: var(--ink-faint); margin-left: 6px; }
+      .sm-input-wrap { position: relative; }
+      .sm-input-wrap > svg {
+        position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+        width: 18px; height: 18px; color: var(--ink-faint); pointer-events: none;
+      }
+      .sm-input {
+        width: 100%; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 12px; padding: 12px 14px 12px 44px; font: 400 16px "Archivo", sans-serif;
+        outline: none;
+      }
+      .sm-input::placeholder { color: var(--ink-faint); }
+      .sm-input:focus { border-color: var(--gold); box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 22%, transparent); }
+      .sm-eye {
+        position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+        width: 36px; height: 36px; min-height: 36px; display: flex; align-items: center; justify-content: center;
+        border: 0; background: transparent; border-radius: 8px; color: var(--ink-soft); cursor: pointer; padding: 0;
+      }
+      .sm-eye:hover { background: var(--bg-soft); color: var(--ink); }
+      .sm-eye svg { width: 18px; height: 18px; }
+      .sm-gate {
+        border: 1px solid var(--line); background: color-mix(in srgb, var(--bg-soft) 60%, transparent);
+        border-radius: 14px; padding: 14px 16px; margin: 0;
+      }
+      .sm-check { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; }
+      .sm-check + .sm-check { margin-top: 12px; }
+      .sm-check input { width: 20px; height: 20px; margin: 1px 0 0; flex-shrink: 0; cursor: pointer; accent-color: var(--gold-deep); }
+      .sm-check span { font-size: 14px; font-weight: 600; line-height: 1.4; }
+      .sm-terms-link {
+        background: none; border: 0; padding: 0; min-height: 0; cursor: pointer;
+        font: inherit; font-weight: 800; color: var(--gold); text-decoration: underline;
+        text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, var(--gold) 45%, transparent);
+      }
+      .sm-terms-link:hover { text-decoration-color: var(--gold); }
+      .sm-terms {
+        margin-top: 12px; max-height: 176px; overflow-y: auto; border: 1px solid var(--line);
+        background: var(--surface); border-radius: 12px; padding: 12px 14px;
+        font-size: 13px; line-height: 1.55; color: var(--ink-soft);
+      }
+      .sm-terms p { font-weight: 800; color: var(--ink); margin: 0 0 6px; }
+      .sm-terms ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+      .sm-gate-status { margin: 12px 0 0; display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--ink-faint); }
+      .sm-gate-status.ok { color: var(--good); }
+      .sm-gate-status svg { width: 16px; height: 16px; flex-shrink: 0; }
+      .sm-error {
+        border: 1px solid color-mix(in srgb, var(--red) 55%, var(--line));
+        background: color-mix(in srgb, var(--red) 10%, var(--surface));
+        border-radius: 12px; padding: 12px 14px; font-size: 14px; font-weight: 500; margin: 0;
+      }
+      .sm-actions { display: flex; gap: 10px; }
+      .sm-submit {
+        flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        border-radius: 12px; padding: 15px 20px; min-height: 52px; cursor: pointer;
+        font: 800 16px "Archivo", sans-serif; border: 1px solid transparent;
+      }
+      .sm-submit svg { width: 18px; height: 18px; }
+      .sm-submit.locked { background: var(--bg-soft); color: var(--ink-faint); cursor: not-allowed; border-color: var(--line); }
+      .sm-submit.unlocked { background: var(--gold); border-color: var(--gold); color: #171106; }
+      .sm-submit.unlocked:hover { background: var(--gold-deep); border-color: var(--gold-deep); color: #fff8ea; }
+      .sm-submit.unlocked:active { transform: scale(.98); }
+      .sm-switch {
+        flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+        background: transparent; border: 1px solid var(--ink-faint); border-radius: 12px;
+        color: var(--ink); font: 800 16px "Archivo", sans-serif; padding: 15px 20px;
+        cursor: pointer; min-height: 52px;
+      }
+      .sm-switch:hover { background: var(--bg-soft); }
+      .sm-note { text-align: center; font-size: 13px; font-weight: 500; color: var(--ink-soft); margin: 0; }
+      .sm-signedin { text-align: center; }
+      .sm-avatar {
+        width: 64px; height: 64px; margin: 0 auto; border-radius: 999px;
+        display: flex; align-items: center; justify-content: center;
+        background: var(--gold); color: #171106; font-size: 24px; font-weight: 900;
+      }
+      .sm-badge {
+        display: inline-flex; align-items: center; gap: 6px; margin-top: 12px;
+        background: color-mix(in srgb, var(--good) 16%, var(--surface)); color: var(--good);
+        border-radius: 999px; padding: 4px 12px; font-size: 12.5px; font-weight: 700;
+      }
+      .sm-badge svg { width: 14px; height: 14px; }
+      .sm-signedin h2 { font-size: 20px; font-weight: 900; margin: 12px 0 0; overflow-wrap: anywhere; }
+      .sm-signedin .sm-who { font-size: 13.5px; font-weight: 500; color: var(--ink-soft); margin: 4px 0 0; overflow-wrap: anywhere; }
+      .sm-created {
+        margin: 20px 0 0; border: 1px solid var(--line); border-radius: 12px;
+        background: color-mix(in srgb, var(--gold) 10%, var(--surface));
+        padding: 12px 16px; font-size: 14px; font-weight: 500;
+      }
+      .sm-logout {
+        margin-top: 24px; width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        background: var(--surface); border: 1px solid var(--ink-faint); border-radius: 12px;
+        color: var(--ink); font: 700 15px "Archivo", sans-serif; padding: 14px 20px; min-height: 50px; cursor: pointer;
+      }
+      .sm-logout:hover { background: var(--bg-soft); }
+      .sm-logout svg { width: 18px; height: 18px; }
+      .sm-foot {
+        margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
+        display: flex; align-items: center; justify-content: center; gap: 6px;
+        font-size: 12.5px; font-weight: 500; color: var(--ink-faint); text-align: center;
+      }
+      .sm-foot svg { width: 16px; height: 16px; color: var(--gold); flex-shrink: 0; }
+      @media (max-width: 560px) {
+        .sm-form-head { padding: 0 40px; }
+        .sm-form-head h2 { font-size: 23px; }
+      }
+
+      footer { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 22px; color: var(--ink-soft); font-size: 14px; }
+      footer p { margin: 0 0 10px; max-width: 700px; }
+      footer strong { color: var(--ink); }
+
+      @media (max-width: 560px) {
+        .specs { grid-template-columns: repeat(2, 1fr); }
+        .card { padding: 20px 18px 18px; }
+        .burst { margin-left: -8px; padding-left: 9px; }
+        .mapbar a span { display: none; }
+        .mapbar a::after {
+          content: attr(data-s); position: absolute; left: 50%; top: 50%;
+          transform: translate(-50%, -50%); font-family: "IBM Plex Mono", monospace;
+          font-size: 10px; color: var(--ink-soft);
+        }
+        .locktable th.howh, .locktable td.how { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <!-- Super Muse login -->
+      <section class="sm-login" aria-label="Super Muse login">
+        <div id="smLoggedOut">
+          <div class="sm-btn-row" id="smBtnRow">
+            <button type="button" class="sm-btn" id="smOpenLogin" aria-expanded="false">Log in</button>
+            <button type="button" class="sm-btn" id="smOpenSignup" aria-expanded="false">Sign up</button>
+          </div>
+
+          <div class="sm-form-wrap" id="smFormWrap" hidden>
+            <button type="button" class="sm-close" id="smClose" aria-label="Close the form and go back to the buttons">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+            <div class="sm-form-head">
+              <h2 id="smFormTitle">Welcome back</h2>
+              <p id="smFormSub">Enter your email and password, verify you&rsquo;re 18+ and agree to the terms, and the Log in button unlocks.</p>
+            </div>
+
+            <form class="sm-form" id="smForm" novalidate>
+              <div class="sm-field">
+                <label for="smEmail">Email</label>
+                <div class="sm-input-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                  <input class="sm-input" id="smEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" />
+                </div>
+              </div>
+
+              <div class="sm-field">
+                <label for="smPassword">Password<span class="hint" id="smPwHint" hidden>&middot; 8+ characters</span></label>
+                <div class="sm-input-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  <input class="sm-input" id="smPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" style="padding-right:48px" />
+                  <button type="button" class="sm-eye" id="smEye" aria-label="Show password">
+                    <svg id="smEyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <fieldset class="sm-gate">
+                <legend style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Age and terms verification</legend>
+                <label class="sm-check" for="smAge">
+                  <input type="checkbox" id="smAge" />
+                  <span>I confirm I am 18 years or older.</span>
+                </label>
+                <label class="sm-check" for="smTerms">
+                  <input type="checkbox" id="smTerms" />
+                  <span>I agree to the <button type="button" class="sm-terms-link" id="smTermsToggle" aria-expanded="false">Terms &amp; Conditions</button></span>
+                </label>
+                <div class="sm-terms" id="smTermsPanel" hidden>
+                  <p>Terms &amp; Conditions</p>
+                  <ul>
+                    <li>You must be 18 years or older to create an account or log in.</li>
+                    <li>One account per person. Keep your password private &mdash; you are responsible for activity on your account.</li>
+                    <li>Your email is used only to sign you in as Super Muse here. Your password is never shown back in plain text on this page.</li>
+                    <li>Do not use this login to access anyone else&rsquo;s account or data.</li>
+                    <li>These terms can change; continuing to log in means you accept the current version.</li>
+                  </ul>
+                </div>
+                <p class="sm-gate-status" id="smGateStatus" aria-live="polite">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  <span id="smGateText">Check both boxes to unlock the Log in button.</span>
+                </p>
+              </fieldset>
+
+              <p class="sm-error" id="smError" role="alert" hidden></p>
+
+              <div class="sm-actions">
+                <button type="submit" class="sm-submit locked" id="smSubmit" disabled aria-disabled="true" title="Confirm you are 18 or older and agree to the Terms &amp; Conditions to unlock">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  <span id="smSubmitText">Log in</span>
+                </button>
+                <button type="button" class="sm-switch" id="smSwitch">Sign up</button>
+              </div>
+              <p class="sm-note" id="smModeNote">No account yet? Tap Sign up to open the sign up form.</p>
+            </form>
+          </div>
+        </div>
+
+        <div id="smLoggedIn" hidden>
+          <div class="sm-signedin">
+            <div class="sm-avatar" id="smAvatar" aria-hidden="true">U</div>
+            <span class="sm-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              Signed in
+            </span>
+            <h2 id="smUserEmail">you@example.com</h2>
+            <p class="sm-who" id="smUserMeta">Super Muse account</p>
+            <p class="sm-created" id="smCreated" hidden>Account created. You are logged in as Super Muse.</p>
+            <button type="button" class="sm-logout" id="smLogout">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+              Log out
+            </button>
+          </div>
+        </div>
+
+        <p class="sm-foot" id="smFoot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+          Super Muse &mdash; passwords are never shown in plain text.
+        </p>
+      </section>
+
+      <header>
+        <p class="kicker">Original lyrics · rebuilt from your top 15</p>
+        <h1>PAY<span class="pay">DAY</span></h1>
+        <p class="sub">Old hook is dead. Old rhyme-switching is dead. This version is built from the fifteen rappers you actually listen to: <strong>one rhyme family locked for a whole section, a chant hook hammered verbatim, flat and explicit</strong> — the Keef / Future / SoFaygo model, not the Drake / Thug switch model.</p>
+
+        <div class="specs" aria-label="Beat facts">
+          <div class="spec"><p class="k">Beat</p><p class="v">“PAYDAY”</p></div>
+          <div class="spec"><p class="k">Producer</p><p class="v">onetraptsoul</p></div>
+          <div class="spec"><p class="k">Tempo</p><p class="v">168 <small>BPM</small></p></div>
+          <div class="spec"><p class="k">Felt tempo</p><p class="v">84 <small>half-time</small></p></div>
+          <div class="spec"><p class="k">Key</p><p class="v">D <small>minor</small></p></div>
+          <div class="spec"><p class="k">Length</p><p class="v">2:29</p></div>
+        </div>
+
+        <div class="beat-links">
+          <a class="btn solid" href="https://www.youtube.com/watch?v=xDB-RNonpDY" target="_blank" rel="noopener">▶ Play the beat on YouTube</a>
+          <a class="btn" href="https://onetraptsoul.com" target="_blank" rel="noopener">Beat store</a>
+          <a class="btn" href="https://bsta.rs/cKj3Ud" target="_blank" rel="noopener">Lease the beat</a>
+        </div>
+
+        <div class="rule">
+          <h2>The one rule this version follows</h2>
+          <p><strong>Verses lock one family for all 16 bars:</strong> <span class="fam">/eɪ/ — pay · late · paid · made · straight · take · break · chase · cake · stay · day · fade · wake · face · fame</span>. Every bar ends in that family, every bar carries an internal /eɪ/ rhyme mid-bar. No exceptions mid-verse.</p>
+          <p><strong>Hook locks a different, harder family:</strong> <span class="fam">/æk/ — stack · racks · cash · back · black · fast · trap</span>. Hard /k/ endings hit like drums. The family changes <strong>only</strong> at the hook/verse boundary — that’s the whole fix for the random switching you called out.</p>
+          <p><strong>The hook is a chant, not a chorus:</strong> an 8-bar block repeated verbatim, ad-lib after every line — Future’s “Mask Off” mantra model, Carti’s circular repetition, Yeat’s same-phrase hammering. If it sounds singable and cute, it’s wrong. Chant it flat.</p>
+        </div>
+      </header>
+
+      <div class="toolbar">
+        <div class="row" role="navigation" aria-label="Song sections">
+          <span class="lbl">Jump to</span>
+          <a class="chip" href="#hook"><span class="t">0:11</span>Hook</a>
+          <a class="chip" href="#verse1"><span class="t">0:34</span>Verse 1</a>
+          <a class="chip" href="#verse2"><span class="t">1:08</span>Verse 2</a>
+          <a class="chip" href="#bridge"><span class="t">1:54</span>Bridge</a>
+          <a class="chip" href="#final"><span class="t">2:06</span>Final hook</a>
+          <a class="chip" href="#outro"><span class="t">2:17</span>Outro</a>
+        </div>
+        <div class="switches">
+          <button class="btn" id="toggleAdlibs" aria-pressed="true" type="button">Ad-libs: on</button>
+          <button class="btn" id="toggleNotes" aria-pressed="false" type="button">Flow notes: off</button>
+          <button class="btn" id="copyBtn" type="button">Copy full lyrics</button>
+          <span class="copied" id="copyMsg" role="status"></span>
+        </div>
+      </div>
+
+      <div class="map">
+        <h2>Structure — 104 bars ≈ 2:29 at 168 BPM</h2>
+        <div class="mapbar" aria-label="Song structure map">
+          <a href="#intro" data-s="IN" style="flex:8" title="Intro — 8 bars"><span>Intro</span></a>
+          <a href="#hook" data-s="HK" class="hook" style="flex:16" title="Hook — 16 bars"><span>Hook 16</span></a>
+          <a href="#verse1" data-s="V1" style="flex:16" title="Verse 1 — 16 bars"><span>Verse 1</span></a>
+          <a href="#hook2" data-s="HK" class="hook" style="flex:8" title="Hook — 8 bars"><span>Hook</span></a>
+          <a href="#verse2" data-s="V2" style="flex:16" title="Verse 2 — 16 bars"><span>Verse 2</span></a>
+          <a href="#hook3" data-s="HK" class="hook" style="flex:16" title="Hook — 16 bars"><span>Hook 16</span></a>
+          <a href="#bridge" data-s="BR" style="flex:8" title="Bridge — 8 bars"><span>Bridge</span></a>
+          <a href="#final" data-s="HK" class="hook" style="flex:8" title="Final hook — 8 bars"><span>Final</span></a>
+          <a href="#outro" data-s="OUT" style="flex:8" title="Outro — 8 bars"><span>Outro</span></a>
+        </div>
+        <p class="map-note">Timing maths: at 168 BPM one bar lasts 240 ÷ 168 = 1.43 seconds, so 2:29 needs ~104 bars. Rhyme family changes only at the section boundaries on this map — /æk/ in every hook, /eɪ/ in every verse, /æk/ again in the bridge and outro. One speed switch per verse only: a triplet burst at bars 13–16, then straight back to the half-time pocket.</p>
+      </div>
+
+      <!-- INTRO -->
+      <section class="song" id="intro">
+        <div class="card">
+          <div class="card-top"><h2>Intro</h2><span class="time">0:00 – 0:11</span><span class="bars">8 bars · beat + tag</span></div>
+          <p class="mode">Beat breathes. Ad-libs only — no verse, no teaser melody. The hook phrase gets planted once, flat.</p>
+          <p class="lyrics">
+            <span class="l"><span class="adlib">(yeah)</span> <span class="adlib">(stack!)</span></span>
+            <span class="l">Count racks, run it back <span class="adlib">(back!)</span></span>
+            <span class="l"><span class="adlib">(hrr)</span></span>
+          </p>
+          <div class="note">
+            <p><strong>Why:</strong> Yeat and Carti intros are texture, not information — a guttural ad-lib and the mantra phrase once, so the full hook at 0:11 already sounds inevitable.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOOK -->
+      <section class="song" id="hook">
+        <div class="card hook-card">
+          <div class="card-top"><h2>Hook</h2><span class="time">0:11 – 0:34</span><span class="bars">16 bars · /æk/ lock · chant</span></div>
+          <p class="mode">Eight bars, then the <strong>same eight bars verbatim</strong>. Every line ends in /æk/. Deadpan, no melody climb — the repetition is the menace.</p>
+          <p class="lyrics">
+            <span class="l">Count racks, run it back <span class="adlib">(back!)</span></span>
+            <span class="l">Fuck the talk, just stack <span class="adlib">(stack!)</span></span>
+            <span class="l">Cash out, all black <span class="adlib">(black!)</span></span>
+            <span class="l">Payday — racks on racks <span class="adlib">(racks!)</span></span>
+            <span class="l">Count racks, run it back <span class="adlib">(back!)</span></span>
+            <span class="l">Fuck the talk, just stack <span class="adlib">(stack!)</span></span>
+            <span class="l">Cash out, all black <span class="adlib">(black!)</span></span>
+            <span class="l">Payday — racks on racks <span class="adlib">(gang!)</span></span>
+            <span class="gap"></span>
+            <span class="l">Count racks, run it back <span class="adlib">(back!)</span></span>
+            <span class="l">Fuck the talk, just stack <span class="adlib">(stack!)</span></span>
+            <span class="l">Cash out, all black <span class="adlib">(black!)</span></span>
+            <span class="l">Payday — racks on racks <span class="adlib">(racks!)</span></span>
+            <span class="l">Count racks, run it back <span class="adlib">(back!)</span></span>
+            <span class="l">Fuck the talk, just stack <span class="adlib">(stack!)</span></span>
+            <span class="l">Cash out, all black <span class="adlib">(black!)</span></span>
+            <span class="l">Payday — racks on racks <span class="adlib">(skrrt!)</span></span>
+          </p>
+          <div class="note">
+            <p><strong>Model:</strong> Future’s “Mask Off” — tight looping end-rhymes pounded as AAAAA runs, the rhyme itself becoming the hook, “yah / gang gang” ad-libs as jabs. Plus Carti’s exact repetition as mantra and Yeat’s harsh /k/ consonance as percussion. Not a sung chorus — the Drake/Rocky melodic-hook model was deliberately left out.</p>
+            <p><strong>Sources:</strong> <a href="https://www.tailem.com/news/mask-off-future-deep-lyric-meaning" target="_blank" rel="noopener">Tailem — “Mask Off” (Future)</a> · <a href="https://hyperallergic.com/playboi-carti-whole-lotta-red/" target="_blank" rel="noopener">Hyperallergic — Carti’s impressionist rap</a> · <a href="https://www.tailem.com/news/twizzy-yeat-deep-lyric-meaning" target="_blank" rel="noopener">Tailem — “Twizzy” (Yeat)</a></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- VERSE 1 -->
+      <section class="song" id="verse1">
+        <div class="card">
+          <div class="card-top"><h2>Verse 1 — up late</h2><span class="time">0:34 – 0:57</span><span class="bars">16 bars · /eɪ/ lock</span></div>
+          <p class="mode">Every bar ends in <strong>/eɪ/</strong> — pay, late, made, take, chase, stay. Flat delivery, literal statements, no metaphor to hide behind. Ad-lib every 2 bars.</p>
+          <p class="lyrics">
+            <span class="l">Up late gettin’ paid, fuck sleep, I stay <span class="adlib">(stay!)</span></span>
+            <span class="l">Three a.m. countin’ cake, bitch, I don’t play</span>
+            <span class="l">Perc in my system, faded, still wide awake <span class="adlib">(awake!)</span></span>
+            <span class="l">She want dick and a plate, told her come late</span>
+            <span class="l">No breaks, chase paper, chase, chase, chase <span class="adlib">(chase!)</span></span>
+            <span class="l">Fuck love, get paid, that’s the only way</span>
+            <span class="l">Broke days made me, now these fuckers gon’ pay <span class="adlib">(pay!)</span></span>
+            <span class="l">Straight cash, no talk, get the fuck out my face</span>
+            <span class="l">Woke up still faded, money on the way <span class="adlib">(way!)</span></span>
+            <span class="l">Late night, late flight, touch down, get paid</span>
+            <span class="l">Take what I made, flip it, double the cake <span class="adlib">(cake!)</span></span>
+            <span class="l">Hate in they face, I just smile, stay paid</span>
+            <span class="burst">
+              <span class="burst-tag">Bars 13–16 · triplet burst</span>
+              <span class="l">Pay-pay-pay, late-late, stay up, don’t break <span class="adlib">(break!)</span></span>
+              <span class="l">Cake-cake-cake, take-take, wake up, chase</span>
+              <span class="l">Racks turn to pay, pay turn to fame, same game <span class="adlib">(game!)</span></span>
+              <span class="l">Payday every day, fuck waitin’, I take</span>
+            </span>
+          </p>
+          <div class="note">
+            <p><strong>The lock:</strong> SoFaygo is the template — “Figure Me Out” holds /aʊ/ for a B–AAAAAAAAAA chain; this verse does the same with /eɪ/ for 16 straight bars, slant variants (-ay / -ade / -ate / -ake / -ame) counting as one family because they share the vowel. Uzi’s -ace hook centre (face / Wraith / space / great) works the same way.</p>
+            <p><strong>The hardness:</strong> Keef’s rule — “I don’t even really use metaphors or punchlines… I’d rather just say what’s going on right now.” Drugs, money and sex stated flatly, as routine, no moral and no uplift line.</p>
+            <p><strong>Sources:</strong> <a href="https://www.tailem.com/news/figure-me-out-sofaygo-deep-lyric-meaning" target="_blank" rel="noopener">Tailem — “Figure Me Out” (SoFaygo)</a> · <a href="https://www.acrosstheculture.com/media/music/chief-keef-soundcloud-raps-unsung-godfather/" target="_blank" rel="noopener">Across The Culture — Chief Keef</a> · <a href="https://songsense.io/lil-uzi-vert/xo-tour-llif3" target="_blank" rel="noopener">SongSense — “XO Tour Llif3” (Uzi)</a></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOOK 2 -->
+      <section class="song" id="hook2">
+        <div class="card hook-card">
+          <div class="card-top"><h2>Hook</h2><span class="time">0:57 – 1:08</span><span class="bars">8 bars · /æk/ lock</span></div>
+          <p class="lyrics">
+            <span class="l">Count racks, run it back <span class="adlib">(back!)</span></span>
+            <span class="l">Fuck the talk, just stack <span class="adlib">(stack!)</span></span>
+            <span class="l">Cash out, all black <span class="adlib">(black!)</span></span>
+            <span class="l">Payday — racks on racks <span class="adlib">(racks!)</span></span>
+            <span class="l">Count racks, run it back <span class="adlib">(back!)</span></span>
+            <span class="l">Fuck the talk, just stack <span class="adlib">(stack!)</span></span>
+            <span class="l">Cash out, all black <span class="adlib">(black!)</span></span>
+            <span class="l">Payday — racks on racks <span class="adlib">(gang!)</span></span>
+          </p>
+        </div>
+      </section>
+
+      <!-- VERSE 2 -->
+      <section class="song" id="verse2">
+        <div class="card">
+          <div class="card-top"><h2>Verse 2 — still paid</h2><span class="time">1:08 – 1:31</span><span class="bars">16 bars · /eɪ/ lock</span></div>
+          <p class="mode">Same family as Verse 1 — that’s the point. New images, same sound. Momentum like one long sentence; the chain rarely rests.</p>
+          <p class="lyrics">
+            <span class="l">Still late, still faded, still gettin’ paid, ayy <span class="adlib">(paid!)</span></span>
+            <span class="l">Black fit, black truck, parked sideways, straight</span>
+            <span class="l">She take it off fast, then she stay, okay <span class="adlib">(okay!)</span></span>
+            <span class="l">Fuck a day job, I get paid my way</span>
+            <span class="l">Cake on the plate, scrape it, no crumb to waste <span class="adlib">(waste!)</span></span>
+            <span class="l">Wake up, bake up, still high by day</span>
+            <span class="l">Made it out late, now they beg me to stay <span class="adlib">(stay!)</span></span>
+            <span class="l">Chain on my neck sway, diamonds gon’ blaze</span>
+            <span class="l">Take her to the back room, make her say my name <span class="adlib">(name!)</span></span>
+            <span class="l">No chase for a bitch, I just chase the pay</span>
+            <span class="l">Break bread? Fuck that, keep the whole cake <span class="adlib">(cake!)</span></span>
+            <span class="l">Trapped all night, came out paid by day</span>
+            <span class="burst">
+              <span class="burst-tag">Bars 13–16 · triplet burst</span>
+              <span class="l">Pay in my hand, hand on her waist, don’t wait <span class="adlib">(wait!)</span></span>
+              <span class="l">Late, late, late, fade, fade, fade, stay</span>
+              <span class="l">Break-break-break, take-take-take, make it rain <span class="adlib">(rain!)</span></span>
+              <span class="l">Payday, payday, every fuckin’ day, ayy</span>
+            </span>
+          </p>
+          <div class="note">
+            <p><strong>The chain:</strong> Lil Baby’s model — long tightly-packed vowel chains (-ee treadmills, AAA patterns) where verses feel like one continuous breath, speed rising on the struggle and dropping on the success. Here the /eɪ/ chain does that job for both verses.</p>
+            <p><strong>What’s NOT here:</strong> BabyTron switches scheme every bar on purpose — one punchline per line. That’s exactly the switching you hate, so it was left out; at most one punchline per 4 bars, and it stays inside /eɪ/.</p>
+            <p><strong>Sources:</strong> <a href="https://www.tailem.com/news/heatin-up-lil-baby-deep-lyric-meaning" target="_blank" rel="noopener">Tailem — “Heatin Up” (Lil Baby)</a> · <a href="https://songsense.io/lil-baby/emotionally-scarred" target="_blank" rel="noopener">SongSense — “Emotionally Scarred”</a> · <a href="https://www.voicestars.co/blog/babytron-lyrics" target="_blank" rel="noopener">VoiceStars — BabyTron’s scheme-switching</a></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOOK 3 -->
+      <section class="song" id="hook3">
+        <div class="card hook-card">
+          <div class="card-top"><h2>Hook</h2><span class="time">1:31 – 1:54</span><span class="bars">16 bars · /æk/ lock</span></div>
+          <p class="lyrics">
+            <span class="l">Count racks, run it back <span class="adlib">(back!)</span></span>
+            <span class="l">Fuck the talk, just stack <span class="adlib">(stack!)</span></span>
+            <span class="l">Cash out, all black <span class="adlib">(black!)</span></span>
+            <span class="l">Payday — racks on racks <span class="adlib">(racks!)</span></span>
+            <span class="l">Count racks, run it back <span class="adlib">(back!)</span></span>
+            <span class="l">Fuck the talk, just stack <span class="adlib">(stack!)</span></span>
+            <span class="l">Cash out, all black <span class="adlib">(black!)</span></span>
+            <span class="l">Payday — racks on racks <span class="adlib">(gang!)</span></span>
+            <span class="gap"></span>
+            <span class="l">Count racks, run it back <span class="adlib">(back!)</span></span>
+            <span class="l">Fuck the talk, just stack <span class="adlib">(stack!)</span></span>
+            <span class="l">Cash out, all black <span class="adlib">(black!)</span></span>
+            <span class="l">Payday — racks on racks <span class="adlib">(racks!)</span></span>
+            <span class="l">Count racks, run it back <span class="adlib">(back!)</span></span>
+            <span class="l">Fuck the talk, just stack <span class="adlib">(stack!)</span></span>
+            <span class="l">Cash out, all black <span class="adlib">(black!)</span></span>
+            <span class="l">Payday — racks on racks <span class="adlib">(skrrt!)</span></span>
+          </p>
+        </div>
+      </section>
+
+      <!-- BRIDGE -->
+      <section class="song" id="bridge">
+        <div class="card">
+          <div class="card-top"><h2>Bridge — ad-lib break</h2><span class="time">1:54 – 2:06</span><span class="bars">8 bars · /æk/ · call &amp; response</span></div>
+          <p class="mode">Beat thins out. Lead and ad-libs trade bars — the ad-lib stops being decoration and becomes a second voice, the Keef / Carti trick.</p>
+          <p class="lyrics">
+            <span class="l">Stack <span class="adlib">(stack!)</span> — racks <span class="adlib">(racks!)</span></span>
+            <span class="l">Cash <span class="adlib">(cash!)</span> — black <span class="adlib">(black!)</span></span>
+            <span class="l">Run it back <span class="adlib">(back!)</span></span>
+            <span class="l">Run it back <span class="adlib">(back!)</span></span>
+            <span class="l">Fuck the talk <span class="adlib">(what!)</span></span>
+            <span class="l">Just stack <span class="adlib">(stack!)</span></span>
+            <span class="l">Payday <span class="adlib">(yeah!)</span></span>
+            <span class="l">Racks on racks <span class="adlib">(hrr)</span></span>
+          </p>
+          <div class="note">
+            <p><strong>Model:</strong> Keef pioneered ad-libs as backing vocals / a second melody (“ay”, “gang gang”), with lead and ad-libs alternating rhyme and pitch. Carti pushes it further — more energy in the ad-libs than the verse, “What!” as punctuation. Travis’s “Woah” works the same way: a percussive reset, like a snare shot.</p>
+            <p><strong>Sources:</strong> <a href="https://www.rapreviews.com/archive/2013_01F_finallyrich.html" target="_blank" rel="noopener">RapReviews — <em>Finally Rich</em> (Keef)</a> · <a href="https://hyperallergic.com/playboi-carti-whole-lotta-red/" target="_blank" rel="noopener">Hyperallergic — Carti</a> · <a href="https://www.tailem.com/news/way-back-travis-scott-deep-lyric-meaning" target="_blank" rel="noopener">Tailem — “Way Back” (Travis Scott)</a></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FINAL HOOK -->
+      <section class="song" id="final">
+        <div class="card hook-card">
+          <div class="card-top"><h2>Final hook</h2><span class="time">2:06 – 2:17</span><span class="bars">8 bars · /æk/ lock</span></div>
+          <p class="lyrics">
+            <span class="l">Count racks, run it back <span class="adlib">(back!)</span></span>
+            <span class="l">Fuck the talk, just stack <span class="adlib">(stack!)</span></span>
+            <span class="l">Cash out, all black <span class="adlib">(black!)</span></span>
+            <span class="l">Payday — racks on racks <span class="adlib">(racks!)</span></span>
+            <span class="l">Count racks, run it back <span class="adlib">(back!)</span></span>
+            <span class="l">Fuck the talk, just stack <span class="adlib">(stack!)</span></span>
+            <span class="l">Cash out, all black <span class="adlib">(black!)</span></span>
+            <span class="l">Payday — racks on racks <span class="adlib">(gang!)</span></span>
+          </p>
+        </div>
+      </section>
+
+      <!-- OUTRO -->
+      <section class="song" id="outro">
+        <div class="card">
+          <div class="card-top"><h2>Outro</h2><span class="time">2:17 – 2:29</span><span class="bars">8 bars · fade</span></div>
+          <p class="lyrics">
+            <span class="l">Count racks, run it back… <span class="adlib">(back…)</span></span>
+            <span class="l">Payday — racks on racks…</span>
+            <span class="l"><span class="adlib">(stack…)</span> <span class="adlib">(hrr)</span></span>
+          </p>
+        </div>
+      </section>
+
+      <!-- TOP 15 -->
+      <div class="block">
+        <h2>Your top 15, ranked by your listens</h2>
+        <p class="lede">The ranking you gave — Yeat on top at 168, Young Thug at the bottom of the fifteen at 38. The study below covers all fifteen, and the song above is built from what they actually do.</p>
+        <ol class="rank-list">
+          <li><span class="n">01</span><span class="name">Yeat<span class="bar" style="width:100%"></span></span><span class="c">168</span></li>
+          <li><span class="n">02</span><span class="name">Playboi Carti<span class="bar" style="width:81%"></span></span><span class="c">136</span></li>
+          <li><span class="n">03</span><span class="name">Trippie Redd<span class="bar" style="width:63%"></span></span><span class="c">105</span></li>
+          <li><span class="n">04</span><span class="name">Travis Scott<span class="bar" style="width:47%"></span></span><span class="c">79</span></li>
+          <li><span class="n">05</span><span class="name">Drake<span class="bar" style="width:43%"></span></span><span class="c">72</span></li>
+          <li><span class="n">06</span><span class="name">Chief Keef<span class="bar" style="width:40%"></span></span><span class="c">68</span></li>
+          <li><span class="n">07</span><span class="name">XXXTENTACION<span class="bar" style="width:39%"></span></span><span class="c">66</span></li>
+          <li><span class="n">08</span><span class="name">Lil Uzi Vert<span class="bar" style="width:38%"></span></span><span class="c">64</span></li>
+          <li><span class="n">09</span><span class="name">Future<span class="bar" style="width:35%"></span></span><span class="c">58</span></li>
+          <li><span class="n">10</span><span class="name">Lil Yachty<span class="bar" style="width:31%"></span></span><span class="c">52</span></li>
+          <li><span class="n">11</span><span class="name">SoFaygo<span class="bar" style="width:28%"></span></span><span class="c">47</span></li>
+          <li><span class="n">12</span><span class="name">BabyTron<span class="bar" style="width:26%"></span></span><span class="c">44</span></li>
+          <li><span class="n">13</span><span class="name">Kankan<span class="bar" style="width:26%"></span></span><span class="c">44</span></li>
+          <li><span class="n">14</span><span class="name">Lil Baby<span class="bar" style="width:24%"></span></span><span class="c">40</span></li>
+          <li><span class="n">15</span><span class="name">Young Thug<span class="bar" style="width:23%"></span></span><span class="c">38</span></li>
+        </ol>
+      </div>
+
+      <!-- LOCKED RANKING -->
+      <div class="block">
+        <h2>Who locks a rhyme — and who switches</h2>
+        <p class="lede">This is the table your complaint lives in. The switchers at the bottom — Drake, BabyTron, Young Thug — are exactly the pattern the earlier versions copied. PAYDAY now copies the top of the table instead.</p>
+        <table class="locktable">
+          <thead><tr><th>Rapper</th><th>Verdict</th><th class="howh">How</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Chief Keef</strong></td><td><span class="verdict lock">LOCK · whole track</span></td><td class="how">“Ay” flow, same-word rhyme, 1–2 schemes held for the entire track.</td></tr>
+            <tr><td><strong>Future</strong></td><td><span class="verdict lock">LOCK · hook/verse</span></td><td class="how">“Mask Off” AAAAA runs; short vowel cells (-et / -ane / -ame / -ay) pounded.</td></tr>
+            <tr><td><strong>SoFaygo</strong></td><td><span class="verdict lock">LOCK · longest chains</span></td><td class="how">/aʊ/ held for a B–AAAAAAAAAA chain; -est AAAA; vowel-harmony choruses.</td></tr>
+            <tr><td><strong>Trippie Redd</strong></td><td><span class="verdict pocket">POCKET LOCK</span></td><td class="how">/uː/ and /oʊ/ AAAAA chains — consonants change, vowel stays — then a new pocket.</td></tr>
+            <tr><td><strong>Travis Scott</strong></td><td><span class="verdict pocket">SECTION LOCK</span></td><td class="how">Six-line -ee monorhyme, -ek triples, /uː/ hook ostinato; switches only at section boundaries.</td></tr>
+            <tr><td><strong>Lil Uzi Vert</strong></td><td><span class="verdict pocket">MINI-SECTION LOCK</span></td><td class="how">-ay AAAA, -ace hook centre, -er / -ex pockets stretched across a mini-section.</td></tr>
+            <tr><td><strong>Lil Baby</strong></td><td><span class="verdict pocket">LONG-CHAIN LOCK</span></td><td class="how">Extended vowel families (-o / -er, -ee treadmills), AAA patterns, rarely rests.</td></tr>
+            <tr><td><strong>Yeat</strong></td><td><span class="verdict pocket">4–8 BAR POCKETS</span></td><td class="how">One vowel cluster holds 4–8 bars, then mutates deliberately.</td></tr>
+            <tr><td><strong>XXXTENTACION</strong></td><td><span class="verdict pocket">HOOK LOCK ONLY</span></td><td class="how">Simple AABB hook locked; verses stay loose.</td></tr>
+            <tr><td><strong>Lil Yachty</strong></td><td><span class="verdict switch">SWITCHES FREELY</span></td><td class="how">AABB couplets, simple end rhymes, stream-of-consciousness.</td></tr>
+            <tr><td><strong>Playboi Carti</strong></td><td><span class="verdict switch">REPETITION = RHYME</span></td><td class="how">Weakest end-rhyme of the 15 on purpose; exact repetition and ad-lib texture glue the bars.</td></tr>
+            <tr><td><strong>Kankan</strong></td><td><span class="verdict switch">NO LOCK EVIDENCED</span></td><td class="how">Sources describe melodic pluggnb flow and catchy hooks, but no song-level rhyme scheme was found — open question, not a verdict.</td></tr>
+            <tr><td><strong>Drake</strong></td><td><span class="verdict anti">ANTI-LOCK</span></td><td class="how">Free-verse; slant and internal rhymes, AA/BB/CC couplets that evolve like a train of thought.</td></tr>
+            <tr><td><strong>BabyTron</strong></td><td><span class="verdict anti">SWITCHES EVERY BAR</span></td><td class="how">Multisyllabic schemes, a new punchline and scheme per line.</td></tr>
+            <tr><td><strong>Young Thug</strong></td><td><span class="verdict anti">SWITCHES MID-BAR</span></td><td class="how">Unpredictable slant / internal / assonance; vibe over scheme, changes mid-verse and mid-sentence.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ARTIST CARDS -->
+      <div class="block">
+        <h2>What each of the fifteen actually does</h2>
+        <p class="lede">Techniques only — flow, rhyme, hook, and where the hardness comes from. What PAYDAY took from each is marked; what it deliberately left out is marked too.</p>
+        <div class="tech-grid">
+          <div class="tech">
+            <p class="who">#1 · 168 listens</p>
+            <h3>Yeat</h3>
+            <p>Slurred, coasting delivery over frantic rage beats — unfazed while the tempo goes manic. Rhyme locks in 4–8-bar vowel pockets, then mutates. Hooks are mantras: one phrase pounded up to 7× with harsh /k/ and /f/ consonance as percussion. Invented lingo (twizzy, Tonkas), money treated as a living thing, drugs and sex stated flatly.</p>
+            <p><strong>Took:</strong> the hammered mantra hook, guttural ad-libs (“hrr”), flat affect. <strong>Left:</strong> the pocket-switching — PAYDAY holds the pocket for 16 bars instead.</p>
+            <p class="src">Sources: <a href="https://en.wikipedia.org/wiki/Yeat" target="_blank" rel="noopener">Wikipedia — Yeat</a> · <a href="https://songsense.io/yeat/let-king-tonka-talk" target="_blank" rel="noopener">SongSense — “Let King Tonka Talk”</a></p>
+          </div>
+          <div class="tech">
+            <p class="who">#2 · 136 listens</p>
+            <h3>Playboi Carti</h3>
+            <p>Minimalist and fragmented — baby voice, rasp, mumble on purpose; the voice is an instrument, not a narrator. Deliberately the weakest end-rhyme of the fifteen: exact repetition is his rhyme device, and the ad-libs (“What!”, “Slatt!”) carry more energy than the verses. Hardness is atmosphere and menace, not word density.</p>
+            <p><strong>Took:</strong> repetition-as-rhyme in the hook, ad-libs as drums. <strong>Left:</strong> the loose end-rhyme — PAYDAY’s verses rhyme hard, on one family.</p>
+            <p class="src">Source: <a href="https://hyperallergic.com/playboi-carti-whole-lotta-red/" target="_blank" rel="noopener">Hyperallergic — Carti’s impressionist rap</a></p>
+          </div>
+          <div class="tech">
+            <p class="who">#3 · 105 listens</p>
+            <h3>Trippie Redd</h3>
+            <p>Melodic emo-trap: haunting Auto-Tune, fast syllable tumbles into long melodic lines. A strong pocket-locker — /uː/ and /oʊ/ vowel chains where the consonants change and the vowel never does. Hardness is emotional whiplash: pained, blunt violence and heartbreak under a soaring hook.</p>
+            <p><strong>Took:</strong> the vowel-glue idea — one vowel held while words change around it, applied to /eɪ/ and /æk/.</p>
+            <p class="src">Sources: <a href="https://www.tailem.com/news/owee-trippie-redd-deep-lyric-meaning" target="_blank" rel="noopener">Tailem — “Owee”</a> · <a href="https://songsense.io/trippie-redd/dark-knight-dummo-feat-travis-scott" target="_blank" rel="noopener">SongSense — “Dark Knight Dummo”</a></p>
+          </div>
+          <div class="tech">
+            <p class="who">#4 · 79 listens</p>
+            <h3>Travis Scott</h3>
+            <p>Locks by section and switches at the boundary — the cleanest structural model in the fifteen. Hook vowel ostinatos, a six-line -ee monorhyme, -ek triples with hard /k/ plosives as metal imagery. Hooks are short phrases drilled 3–4× until they’re stadium chants; “Woah” lands like a snare shot.</p>
+            <p><strong>Took:</strong> section-boundary switching and the /k/-plosive hook family.</p>
+            <p class="src">Sources: <a href="https://www.tailem.com/news/way-back-travis-scott-deep-lyric-meaning" target="_blank" rel="noopener">Tailem — “Way Back”</a> · <a href="https://www.tailem.com/news/carousel-travis-scott-deep-lyric-meaning" target="_blank" rel="noopener">Tailem — “Carousel”</a></p>
+          </div>
+          <div class="tech">
+            <p class="who">#5 · 72 listens</p>
+            <h3>Drake</h3>
+            <p>Conversational rap-sung hybrid, loose free-verse rhyme — the anti-lock model in this list. Cleanest diction of the top group; hardness, when it comes, is syllable weight and stark imagery, not profanity. Singable, lyrically dense hooks.</p>
+            <p><strong>Took:</strong> only the late-night, confident mood of the beat’s brief. <strong>Left:</strong> his rhyme looseness and clean narrative — that’s what made the earlier versions feel wrong to you.</p>
+            <p class="src">Sources: <a href="https://songsense.io/drake/9" target="_blank" rel="noopener">SongSense — “9”</a> · <a href="https://www.tailem.com/news/scriptures-drake-deep-lyric-meaning" target="_blank" rel="noopener">Tailem — “Scriptures”</a></p>
+          </div>
+          <div class="tech">
+            <p class="who">#6 · 68 listens</p>
+            <h3>Chief Keef</h3>
+            <p>The locked model. One or two themes and schemes per track, held the whole track; same-word rhyme and repetition turning a plain observation into a mantra. Rejects metaphor outright — says what’s going on right now. Pioneered ad-libs as a second melody. Hardest in directness: deadpan, literal, no softening.</p>
+            <p><strong>Took:</strong> the whole-verse lock, the literalness, ad-libs as a second voice in the bridge.</p>
+            <p class="src">Sources: <a href="https://www.acrosstheculture.com/media/music/chief-keef-soundcloud-raps-unsung-godfather/" target="_blank" rel="noopener">Across The Culture — Keef</a> · <a href="https://www.rapreviews.com/archive/2013_01F_finallyrich.html" target="_blank" rel="noopener">RapReviews — <em>Finally Rich</em></a></p>
+          </div>
+          <div class="tech">
+            <p class="who">#7 · 66 listens</p>
+            <h3>XXXTENTACION</h3>
+            <p>Extreme switches — soft singing to frantic tumble to near-scream; delivery follows emotion, not metre. Simple direct rhymes, AABB hooks locked as desperate mantras, verses loose. Hardness is rawness: strained voice, lo-fi, profanity as pain.</p>
+            <p><strong>Took:</strong> nothing structural — his raw strain is a bridge colour at most. <strong>Left:</strong> the emo-confessional topic; PAYDAY stays money-first.</p>
+            <p class="src">Sources: <a href="https://songsense.io/xxxtentacion/sad" target="_blank" rel="noopener">SongSense — “SAD!”</a> · <a href="https://songsense.io/xxxtentacion/hope" target="_blank" rel="noopener">SongSense — “Hope”</a></p>
+          </div>
+          <div class="tech">
+            <p class="who">#8 · 64 listens</p>
+            <h3>Lil Uzi Vert</h3>
+            <p>Woozy half-sung Auto-Tune, phrases starting and stopping in odd places. Locks a pocket for a mini-section — -ay AAAA runs, a hook pinned to one rhyme centre (-ace: face / Wraith / space / great). “Uh” and “yeah” as percussive filler that locks him to the beat’s subdivisions.</p>
+            <p><strong>Took:</strong> the one-rhyme-centre hook idea — PAYDAY’s hook never leaves /æk/.</p>
+            <p class="src">Sources: <a href="https://songsense.io/lil-uzi-vert/xo-tour-llif3" target="_blank" rel="noopener">SongSense — “XO Tour Llif3”</a> · <a href="https://www.tailem.com/news/flooded-the-face-lil-uzi-vert-deep-lyric-meaning" target="_blank" rel="noopener">Tailem — “Flooded The Face”</a></p>
+          </div>
+          <div class="tech">
+            <p class="who">#9 · 58 listens</p>
+            <h3>Future</h3>
+            <p>The hook model. “Mask Off” pounds short rhyme cells as AAAAA runs until the rhyme itself is the hook; verses are punchy units, recorded punch-in, line by line, voice jumping from gravel to falsetto. Drugs and money stated as routine — “chase a check, never chase a bitch” energy — slurred, unbothered, no apology.</p>
+            <p><strong>Took:</strong> the mantra hook, the triplet-into-half-time pocket, the flat explicit delivery.</p>
+            <p class="src">Sources: <a href="https://www.tailem.com/news/mask-off-future-deep-lyric-meaning" target="_blank" rel="noopener">Tailem — “Mask Off”</a> · <a href="https://beatstorapon.com/blog/how-punching-in-line%E2%80%91by%E2%80%91line-recording-shook-raps-dna/" target="_blank" rel="noopener">BeatsToRapOn — punch-in recording</a></p>
+          </div>
+          <div class="tech">
+            <p class="who">#10 · 52 listens</p>
+            <h3>Lil Yachty</h3>
+            <p>Bubblegum trap — playful, warbling, slightly off-beat, simple AABB couplets that switch freely. The closest thing to kids-bop in this list: bright tone, nursery-like catchiness, hyperbole as a joke.</p>
+            <p><strong>Took:</strong> nothing but the warning. His default mode is exactly the tone PAYDAY must not touch; only his later dark-trap mode is an exception.</p>
+            <p class="src">Sources: <a href="https://songsense.io/dram/broccoli-feat-lil-yachty" target="_blank" rel="noopener">SongSense — “Broccoli”</a> · <a href="https://www.powerpoetry.org/famous-poet/lil-yachty" target="_blank" rel="noopener">Power Poetry — Lil Yachty</a></p>
+          </div>
+          <div class="tech">
+            <p class="who">#11 · 47 listens</p>
+            <h3>SoFaygo</h3>
+            <p>The single best lock example in the study: a hook holding /aʊ/ for ten straight lines, choruses built as AAAA on one vowel, dense internal rhyme with p/b/t/k plosive alliteration. Rage/pluggnb glide — relentless motion, guarded focus, explicit but glossy.</p>
+            <p><strong>Took:</strong> the 16-bar single-family verse. This is the direct template for both PAYDAY verses.</p>
+            <p class="src">Sources: <a href="https://www.tailem.com/news/figure-me-out-sofaygo-deep-lyric-meaning" target="_blank" rel="noopener">Tailem — “Figure Me Out”</a> · <a href="https://www.tailem.com/news/notice-me-sofaygo-deep-lyric-meaning" target="_blank" rel="noopener">Tailem — “Notice Me”</a></p>
+          </div>
+          <div class="tech">
+            <p class="who">#12 · 44 listens</p>
+            <h3>BabyTron</h3>
+            <p>Detroit scam rap: deadpan, rapid-fire, no pauses — and a new rhyme scheme every single bar, each line engineered as its own punchline. Often no traditional hook at all. Hardness from audacity and specificity, played as dark comedy.</p>
+            <p><strong>Took:</strong> nothing for the rhyme. He is the clearest anti-lock in the fifteen — the exact habit you hate, done on purpose.</p>
+            <p class="src">Sources: <a href="https://www.voicestars.co/blog/babytron-lyrics" target="_blank" rel="noopener">VoiceStars — BabyTron</a> · <a href="https://musicdaily.com/featured-artist-babytron/" target="_blank" rel="noopener">MusicDaily — BabyTron</a></p>
+          </div>
+          <div class="tech">
+            <p class="who">#13 · 44 listens</p>
+            <h3>Kankan</h3>
+            <p>Lethargic, cool cadence over pluggnb and rage beats; melodic, hook-driven, atmospheric. Hardness from numb menace — explicit drug and money lines (“counts racks”, “Off Roxy”, geeked) delivered flatly over pretty, cloudy production.</p>
+            <p><strong>Open question:</strong> no source in the study gives his actual rhyme scheme. No lock or switch verdict is claimed for him — the study is explicit about that gap.</p>
+            <p class="src">Sources: <a href="https://www.theonlinerocket.com/student-life/2021/09/08/who-are-they-the-three-kings-of-slayworld/" target="_blank" rel="noopener">The Rocket — SlayWorld’s three kings</a> · <a href="https://www.nts.live/artists/120815-kankan" target="_blank" rel="noopener">NTS — Kankan</a></p>
+          </div>
+          <div class="tech">
+            <p class="who">#14 · 40 listens</p>
+            <h3>Lil Baby</h3>
+            <p>Liquid triplet flow, sing-song Auto-Tune, double-time bursts that slow for the punchline. Locks long chains — extended vowel families and -ee treadmills that make a verse feel like one continuous breath. “Yeah, yeah” and “wham” as breath markers. Hardness from momentum and blunt street detail.</p>
+            <p><strong>Took:</strong> the long-chain momentum and the bars 13–16 triplet burst that drops back to half-time.</p>
+            <p class="src">Sources: <a href="https://www.tailem.com/news/heatin-up-lil-baby-deep-lyric-meaning" target="_blank" rel="noopener">Tailem — “Heatin Up”</a> · <a href="https://www.tailem.com/news/never-sleep-nav-and-lil-baby-deep-lyric-meaning" target="_blank" rel="noopener">Tailem — “Never Sleep”</a></p>
+          </div>
+          <div class="tech">
+            <p class="who">#15 · 38 listens</p>
+            <h3>Young Thug</h3>
+            <p>Voice as an instrument — melodic runs, whispers, screams in the same bar — and the clearest anti-lock in the fifteen: rhyme switches constantly, mid-verse, mid-sentence, surreal word association over scheme. He invented much of the vocal experimentation the rage group inherited, then they simplified it into chants.</p>
+            <p><strong>Took:</strong> ad-libs as texture. <strong>Left:</strong> the mid-bar switching — it’s the other half of what you called out.</p>
+            <p class="src">Sources: <a href="https://thediplomariot.com/blog/young-thug-vs-the-game-a-rap-battle-breakdown-1764803276" target="_blank" rel="noopener">The Diplomariot — Thug vs. The Game</a> · <a href="https://loyalty.oneteaspoon.com/metro-outlook/young-thug-south-to-west-lyrics-a-deep-dive-1764801104" target="_blank" rel="noopener">OneTeaspoon — “South To West” deep dive</a></p>
+          </div>
+          <div class="tech">
+            <p class="who">The contrast</p>
+            <h3>Why this doesn’t sound like the last study</h3>
+            <p>Drake tells you a story, Thug sings you a feeling that changes every bar, Rocky flexes in dense internal multis. The rage / plugg / drill core of your fifteen does something else: it <em>chants</em> you a mood, locked on one sound, until you believe it. PAYDAY now does that — Rocky survives only as the “all black” colour-block repetition in the hook, borrowed from his “black on black” percussive motif.</p>
+            <p class="src">Sources: <a href="https://www.tailem.com/news/suddenly-asap-rocky-deep-lyric-meaning" target="_blank" rel="noopener">Tailem — “Suddenly” (A$AP Rocky)</a> · <a href="https://en.wikipedia.org/wiki/Rage_rap" target="_blank" rel="noopener">Wikipedia — Rage (music genre)</a></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- HARD VS CLEAN -->
+      <div class="block">
+        <h2>What makes it hard — not kids-bop</h2>
+        <p class="lede">Across all fifteen, the same mechanisms separate hard from clean. Every one is in the song above; the clean column is what got cut.</p>
+        <div class="tech-grid">
+          <div class="tech">
+            <h3>Hard — what’s in</h3>
+            <p>Literal, deadpan statements with no metaphor to hide behind (Keef, Future). Repetition as menace — the same phrase hammered until it feels inevitable (Future, Yeat, Carti, SoFaygo). Hard plosives /k/ /t/ /p/ as drum hits (Travis’s -ek, Future’s -et). Sex, drugs and money stated flatly — racks, Perc, cash — no euphemism, no moral, no uplift line. Ad-libs as a second, aggressive voice. Slur and strain in the delivery.</p>
+          </div>
+          <div class="tech">
+            <h3>Clean — what’s out</h3>
+            <p>Bright, playful tone with simple AABB and nursery-like melody (Yachty’s bubblegum mode). Polished conversational narrative with no repetition-as-menace (Drake’s cleanest mode). Abstract, dreamy imagery where the threat stays implied (Travis’s softest mode). The old “Still up, still paid” hook failed on exactly these counts — melodic, singable, cute. It’s gone.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHECKLIST -->
+      <div class="block">
+        <h2>The study’s recommendation, applied</h2>
+        <p class="lede">One locked rhyme approach, one hard hook approach — and where each lands in the song.</p>
+        <ul class="checklist">
+          <li>Verses lock /eɪ/ for all 16 bars — every end-word in the family, an internal /eɪ/ rhyme in every bar. <span>Pay / late / paid / made / straight / take / break / chase / cake / stay / day / fade / wake / face / fame.</span></li>
+          <li>Hook locks /æk/ — hard /k/ endings as percussion. <span>Stack / racks / cash / back / black.</span></li>
+          <li>Family changes only at a section boundary. <span>Hook /æk/ → verse /eɪ/ → hook /æk/ — never mid-verse, never mid-bar.</span></li>
+          <li>Hook is an 8-bar chant block repeated verbatim, ad-lib after every line. <span>Future “Mask Off” / Carti / Yeat mantra model — not a sung chorus.</span></li>
+          <li>One speed switch per verse: triplet burst at bars 13–16, then back to the 84 BPM half-time pocket. <span>Future / Lil Baby model.</span></li>
+          <li>Explicit nouns inside the rhyme families, stated flat. <span>No explaining, no apologising, no “we made it” uplift.</span></li>
+          <li>104-bar map fills the full 2:29 at 168 BPM. <span>Seconds = bars × 240 ÷ BPM (<a href="https://mixelite.com/blog/7-tips-to-structure-a-beat/" target="_blank" rel="noopener">MixElite — how to structure a beat</a>).</span></li>
+        </ul>
+      </div>
+
+      <!-- HONEST NOTES -->
+      <div class="block">
+        <div class="caveats">
+          <h3>Honest notes on the study</h3>
+          <ul>
+            <li><strong>Method:</strong> index-only research, read 2026-11-05 — no live-browser verification was done, and no artist interviews were found for most technique claims.</li>
+            <li><strong>Source strength varies:</strong> Wikipedia (Yeat, Rage), Hyperallergic (Carti) and Across The Culture / RapReviews (Keef) are the stronger sources. Many rhyme-pattern claims rest on AI-generated lyric-analysis pages (Tailem, SongSense) — useful for describing rhyme families, weak as authority. Patterns above are the ones that converge across multiple songs and sites, not any single analysis.</li>
+            <li><strong>Kankan is an open question:</strong> sources describe his lethargic pluggnb flow and catchy hooks, but no song-level rhyme analysis was found. Nothing about a lock or switch is claimed for him.</li>
+            <li><strong>Exact BPM/key for the individual songs cited was not verified</strong> (except where a source stated it, e.g. Uzi’s “XO Tour Llif3” at 155 BPM) — it wasn’t needed for the technique summary.</li>
+            <li><strong>The beat’s 168 BPM / D minor specs are taken as given</strong> from the beat’s listing, not measured from the audio.</li>
+            <li><strong>All lyrics on this page are original</strong>, written for PAYDAY from the techniques above — techniques only, no artist’s verses or long excerpts reproduced.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SOURCES -->
+      <div class="block">
+        <h2>Sources</h2>
+        <ul class="sources">
+          <li>Yeat — <a href="https://en.wikipedia.org/wiki/Yeat" target="_blank" rel="noopener">Wikipedia</a>; <a href="https://www.tailem.com/news/twizzy-yeat-deep-lyric-meaning" target="_blank" rel="noopener">Tailem, “Twizzy”</a>; <a href="https://songsense.io/yeat/let-king-tonka-talk" target="_blank" rel="noopener">SongSense, “Let King Tonka Talk”</a>; <a href="https://www.tailem.com/news/god-talkin-shhh-yeat-deep-lyric-meaning" target="_blank" rel="noopener">Tailem, “God Talkin Shhh”</a></li>
+          <li>Playboi Carti — <a href="https://hyperallergic.com/playboi-carti-whole-lotta-red/" target="_blank" rel="noopener">Hyperallergic, impressionist rap</a>; <a href="https://www.tailem.com/news/teen-x-playboi-carti-deep-lyric-meaning" target="_blank" rel="noopener">Tailem, “Teen X”</a>; <a href="https://www.tailem.com/news/2024-playboi-carti-deep-lyric-meaning" target="_blank" rel="noopener">Tailem, “2024”</a></li>
+          <li>Trippie Redd — <a href="https://www.tailem.com/news/owee-trippie-redd-deep-lyric-meaning" target="_blank" rel="noopener">Tailem, “Owee”</a>; <a href="https://www.tailem.com/news/poles-1469-trippie-redd-and-6ix9ine-deep-lyric-meaning" target="_blank" rel="noopener">Tailem, “Poles 1469”</a>; <a href="https://songsense.io/trippie-redd/dark-knight-dummo-feat-travis-scott" target="_blank" rel="noopener">SongSense, “Dark Knight Dummo”</a></li>
+          <li>Travis Scott — <a href="https://www.tailem.com/news/way-back-travis-scott-deep-lyric-meaning" target="_blank" rel="noopener">Tailem, “Way Back”</a>; <a href="https://www.tailem.com/news/carousel-travis-scott-deep-lyric-meaning" target="_blank" rel="noopener">Tailem, “Carousel”</a>; <a href="https://www.tailem.com/news/apple-pie-travis-scott-deep-lyric-meaning" target="_blank" rel="noopener">Tailem, “Apple Pie”</a></li>
+          <li>Drake — <a href="https://songsense.io/drake/9" target="_blank" rel="noopener">SongSense, “9”</a>; <a href="https://songsense.io/drake/trust-issues" target="_blank" rel="noopener">SongSense, “Trust Issues”</a>; <a href="https://www.tailem.com/news/scriptures-drake-deep-lyric-meaning" target="_blank" rel="noopener">Tailem, “Scriptures”</a></li>
+          <li>Chief Keef — <a href="https://www.acrosstheculture.com/media/music/chief-keef-soundcloud-raps-unsung-godfather/" target="_blank" rel="noopener">Across The Culture</a>; <a href="https://www.rapreviews.com/archive/2013_01F_finallyrich.html" target="_blank" rel="noopener">RapReviews, <em>Finally Rich</em></a></li>
+          <li>XXXTENTACION — <a href="https://songsense.io/xxxtentacion/sad" target="_blank" rel="noopener">SongSense, “SAD!”</a>; <a href="https://songsense.io/xxxtentacion/fuck-love" target="_blank" rel="noopener">SongSense, “Fuck Love”</a>; <a href="https://songsense.io/xxxtentacion/hope" target="_blank" rel="noopener">SongSense, “Hope”</a></li>
+          <li>Lil Uzi Vert — <a href="https://songsense.io/lil-uzi-vert/xo-tour-llif3" target="_blank" rel="noopener">SongSense, “XO Tour Llif3”</a>; <a href="https://www.tailem.com/news/flooded-the-face-lil-uzi-vert-deep-lyric-meaning" target="_blank" rel="noopener">Tailem, “Flooded The Face”</a>; <a href="https://www.tailem.com/news/of-course-lil-uzi-vert-deep-lyric-meaning" target="_blank" rel="noopener">Tailem, “Of Course”</a></li>
+          <li>Future — <a href="https://www.tailem.com/news/mask-off-future-deep-lyric-meaning" target="_blank" rel="noopener">Tailem, “Mask Off”</a>; <a href="https://beatstorapon.com/blog/how-punching-in-line%E2%80%91by%E2%80%91line-recording-shook-raps-dna/" target="_blank" rel="noopener">BeatsToRapOn, punch-in recording</a>; <a href="https://www.lyricstudio.co/blog/how-to-write-a-trap-song" target="_blank" rel="noopener">LyricStudio, trap song</a></li>
+          <li>Lil Yachty — <a href="https://www.powerpoetry.org/famous-poet/lil-yachty" target="_blank" rel="noopener">Power Poetry</a>; <a href="https://songsense.io/dram/broccoli-feat-lil-yachty" target="_blank" rel="noopener">SongSense, “Broccoli”</a></li>
+          <li>SoFaygo — <a href="https://www.tailem.com/news/figure-me-out-sofaygo-deep-lyric-meaning" target="_blank" rel="noopener">Tailem, “Figure Me Out”</a>; <a href="https://www.tailem.com/news/notice-me-sofaygo-deep-lyric-meaning" target="_blank" rel="noopener">Tailem, “Notice Me”</a>; <a href="https://songsense.io/sofaygo/knock-knock" target="_blank" rel="noopener">SongSense, “Knock Knock”</a></li>
+          <li>BabyTron — <a href="https://musicdaily.com/featured-artist-babytron/" target="_blank" rel="noopener">MusicDaily</a>; <a href="https://www.voicestars.co/blog/babytron-lyrics" target="_blank" rel="noopener">VoiceStars</a>; <a href="https://wknc.org/2026/05/12/album-review-bin-reaper-by-babytron/" target="_blank" rel="noopener">WKNC, <em>Bin Reaper</em> review</a></li>
+          <li>Kankan — <a href="https://www.theonlinerocket.com/student-life/2021/09/08/who-are-they-the-three-kings-of-slayworld/" target="_blank" rel="noopener">The Rocket, SlayWorld</a>; <a href="https://www.nts.live/artists/120815-kankan" target="_blank" rel="noopener">NTS</a>; <a href="https://legendswillneverdie.com/tag/kankan/" target="_blank" rel="noopener">Legends Will Never Die</a></li>
+          <li>Lil Baby — <a href="https://www.tailem.com/news/heatin-up-lil-baby-deep-lyric-meaning" target="_blank" rel="noopener">Tailem, “Heatin Up”</a>; <a href="https://songsense.io/lil-baby/emotionally-scarred" target="_blank" rel="noopener">SongSense, “Emotionally Scarred”</a>; <a href="https://www.tailem.com/news/never-sleep-nav-and-lil-baby-deep-lyric-meaning" target="_blank" rel="noopener">Tailem, “Never Sleep”</a></li>
+          <li>Young Thug — <a href="https://thediplomariot.com/blog/young-thug-vs-the-game-a-rap-battle-breakdown-1764803276" target="_blank" rel="noopener">The Diplomariot</a>; <a href="https://loyalty.oneteaspoon.com/metro-outlook/young-thug-south-to-west-lyrics-a-deep-dive-1764801104" target="_blank" rel="noopener">OneTeaspoon, “South To West”</a></li>
+          <li>Structure / genre — <a href="https://en.wikipedia.org/wiki/Rage_rap" target="_blank" rel="noopener">Wikipedia, Rage</a>; <a href="https://mixelite.com/blog/7-tips-to-structure-a-beat/" target="_blank" rel="noopener">MixElite, structure a beat</a>; <a href="https://www.tailem.com/news/suddenly-asap-rocky-deep-lyric-meaning" target="_blank" rel="noopener">Tailem, “Suddenly” (Rocky contrast)</a></li>
+        </ul>
+      </div>
+
+      <footer>
+        <p><strong>Recording notes:</strong> chant the hook flat and deadpan — if it starts sounding sung, drop the pitch and push the /k/ endings harder. Ride the verses spaced in the half-time pocket; save the energy for the bars 13–16 triplet bursts, then fall straight back. Pan ad-libs hard left / right, alternating, away from the lead.</p>
+        <p><strong>Beat terms (from the producer’s listing):</strong> free for profit on non-streaming platforms only (YouTube, SoundCloud) with credit — (prod. onetraptsoul) — in the title. A lease is required for Spotify, Apple Music and other streaming; releasing there without one risks a copyright strike.</p>
+        <p>Lyrics written for the “PAYDAY” beat by onetraptsoul (Drake × A$AP Rocky type beat, 168 BPM, D minor, 2:29), rebuilt from the top-15 study: verses locked on /eɪ/, hook locked on /æk/.</p>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var adlibBtn = document.getElementById('toggleAdlibs');
+        adlibBtn.addEventListener('click', function () {
+          var hidden = document.body.classList.toggle('hide-adlibs');
+          var showing = !hidden;
+          adlibBtn.setAttribute('aria-pressed', showing ? 'true' : 'false');
+          adlibBtn.textContent = showing ? 'Ad-libs: on' : 'Ad-libs: off';
+        });
+
+        var noteBtn = document.getElementById('toggleNotes');
+        noteBtn.addEventListener('click', function () {
+          var on = document.body.classList.toggle('show-notes');
+          noteBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+          noteBtn.textContent = on ? 'Flow notes: on' : 'Flow notes: off';
+        });
+
+        var HOOK8 = [
+          'Count racks, run it back (back!)',
+          'Fuck the talk, just stack (stack!)',
+          'Cash out, all black (black!)',
+          'Payday — racks on racks (racks!)',
+          'Count racks, run it back (back!)',
+          'Fuck the talk, just stack (stack!)',
+          'Cash out, all black (black!)',
+          'Payday — racks on racks (gang!)'
+        ];
+        var LYRICS = [
+          'PAYDAY',
+          'Beat: "PAYDAY" — Drake x ASAP Rocky type beat, prod. onetraptsoul',
+          '168 BPM, D minor, felt half-time at 84 BPM, 2:29',
+          'Verses locked on /eI/ (pay/late/made). Hook locked on /aek/ (stack/racks/cash).',
+          '',
+          '[Intro — 0:00]',
+          '(yeah) (stack!)',
+          'Count racks, run it back (back!)',
+          '(hrr)',
+          '',
+          '[Hook — 0:11 · 16 bars]'
+        ].concat(HOOK8).concat(HOOK8).concat([
+          '',
+          '[Verse 1 — 0:34 · /eI/ lock]',
+          'Up late gettin\' paid, fuck sleep, I stay (stay!)',
+          'Three a.m. countin\' cake, bitch, I don\'t play',
+          'Perc in my system, faded, still wide awake (awake!)',
+          'She want dick and a plate, told her come late',
+          'No breaks, chase paper, chase, chase, chase (chase!)',
+          'Fuck love, get paid, that\'s the only way',
+          'Broke days made me, now these fuckers gon\' pay (pay!)',
+          'Straight cash, no talk, get the fuck out my face',
+          'Woke up still faded, money on the way (way!)',
+          'Late night, late flight, touch down, get paid',
+          'Take what I made, flip it, double the cake (cake!)',
+          'Hate in they face, I just smile, stay paid',
+          'Pay-pay-pay, late-late, stay up, don\'t break (break!) [triplet burst]',
+          'Cake-cake-cake, take-take, wake up, chase',
+          'Racks turn to pay, pay turn to fame, same game (game!)',
+          'Payday every day, fuck waitin\', I take',
+          '',
+          '[Hook — 0:57 · 8 bars]'
+        ]).concat(HOOK8).concat([
+          '',
+          '[Verse 2 — 1:08 · /eI/ lock]',
+          'Still late, still faded, still gettin\' paid, ayy (paid!)',
+          'Black fit, black truck, parked sideways, straight',
+          'She take it off fast, then she stay, okay (okay!)',
+          'Fuck a day job, I get paid my way',
+          'Cake on the plate, scrape it, no crumb to waste (waste!)',
+          'Wake up, bake up, still high by day',
+          'Made it out late, now they beg me to stay (stay!)',
+          'Chain on my neck sway, diamonds gon\' blaze',
+          'Take her to the back room, make her say my name (name!)',
+          'No chase for a bitch, I just chase the pay',
+          'Break bread? Fuck that, keep the whole cake (cake!)',
+          'Trapped all night, came out paid by day',
+          'Pay in my hand, hand on her waist, don\'t wait (wait!) [triplet burst]',
+          'Late, late, late, fade, fade, fade, stay',
+          'Break-break-break, take-take-take, make it rain (rain!)',
+          'Payday, payday, every fuckin\' day, ayy',
+          '',
+          '[Hook — 1:31 · 16 bars]'
+        ]).concat(HOOK8).concat(HOOK8).concat([
+          '',
+          '[Bridge — 1:54 · ad-lib break]',
+          'Stack (stack!) — racks (racks!)',
+          'Cash (cash!) — black (black!)',
+          'Run it back (back!)',
+          'Run it back (back!)',
+          'Fuck the talk (what!)',
+          'Just stack (stack!)',
+          'Payday (yeah!)',
+          'Racks on racks (hrr)',
+          '',
+          '[Final hook — 2:06 · 8 bars]'
+        ]).concat(HOOK8).concat([
+          '',
+          '[Outro — 2:17]',
+          'Count racks, run it back... (back...)',
+          'Payday — racks on racks...',
+          '(stack...) (hrr)'
+        ]).join('\n');
+
+        var copyBtn = document.getElementById('copyBtn');
+        var copyMsg = document.getElementById('copyMsg');
+        copyBtn.addEventListener('click', function () {
+          function done() {
+            copyMsg.textContent = 'Copied — full lyric sheet, ad-libs included.';
+            setTimeout(function () { copyMsg.textContent = ''; }, 3500);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(LYRICS).then(done, function () { fallback(); });
+          } else { fallback(); }
+          function fallback() {
+            var ta = document.createElement('textarea');
+            ta.value = LYRICS;
+            ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); done(); } catch (e) { copyMsg.textContent = 'Copy failed — select the lyrics manually.'; }
+            document.body.removeChild(ta);
+          }
+        });
+
+        var chips = {};
+        document.querySelectorAll('.toolbar .chip').forEach(function (c) {
+          chips[c.getAttribute('href').slice(1)] = c;
+        });
+        if ('IntersectionObserver' in window) {
+          var obs = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+              if (en.isIntersecting) {
+                Object.keys(chips).forEach(function (k) { chips[k].classList.remove('active'); });
+                var chip = chips[en.target.id];
+                if (chip) chip.classList.add('active');
+              }
+            });
+          }, { rootMargin: '-30% 0px -55% 0px' });
+          ['hook', 'verse1', 'verse2', 'bridge', 'final', 'outro'].forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) obs.observe(el);
+          });
+        }
+      })();
+    </script>
+
+    <script>
+      (function () {
+        var mode = 'login';
+        var accounts = {}; // in-memory only, for this page session
+        var currentEmail = '';
+
+        var btnRow = document.getElementById('smBtnRow');
+        var formWrap = document.getElementById('smFormWrap');
+        var openLogin = document.getElementById('smOpenLogin');
+        var openSignup = document.getElementById('smOpenSignup');
+        var closeBtn = document.getElementById('smClose');
+        var form = document.getElementById('smForm');
+        var title = document.getElementById('smFormTitle');
+        var sub = document.getElementById('smFormSub');
+        var emailEl = document.getElementById('smEmail');
+        var pwEl = document.getElementById('smPassword');
+        var pwHint = document.getElementById('smPwHint');
+        var eyeBtn = document.getElementById('smEye');
+        var ageEl = document.getElementById('smAge');
+        var termsEl = document.getElementById('smTerms');
+        var termsToggle = document.getElementById('smTermsToggle');
+        var termsPanel = document.getElementById('smTermsPanel');
+        var gateStatus = document.getElementById('smGateStatus');
+        var gateText = document.getElementById('smGateText');
+        var errorEl = document.getElementById('smError');
+        var submitBtn = document.getElementById('smSubmit');
+        var submitText = document.getElementById('smSubmitText');
+        var switchBtn = document.getElementById('smSwitch');
+        var modeNote = document.getElementById('smModeNote');
+        var loggedOut = document.getElementById('smLoggedOut');
+        var loggedIn = document.getElementById('smLoggedIn');
+        var avatarEl = document.getElementById('smAvatar');
+        var userEmailEl = document.getElementById('smUserEmail');
+        var userMetaEl = document.getElementById('smUserMeta');
+        var createdEl = document.getElementById('smCreated');
+        var logoutBtn = document.getElementById('smLogout');
+
+        function verified() { return ageEl.checked && termsEl.checked; }
+
+        function setError(msg) {
+          if (msg) { errorEl.textContent = msg; errorEl.hidden = false; }
+          else { errorEl.textContent = ''; errorEl.hidden = true; }
+        }
+
+        function refreshGate() {
+          var ok = verified();
+          var label = mode === 'signup' ? 'Create account' : 'Log in';
+          submitBtn.disabled = !ok;
+          submitBtn.setAttribute('aria-disabled', ok ? 'false' : 'true');
+          submitBtn.classList.toggle('locked', !ok);
+          submitBtn.classList.toggle('unlocked', ok);
+          if (ok) { submitBtn.removeAttribute('title'); } else { submitBtn.setAttribute('title', 'Confirm you are 18 or older and agree to the Terms & Conditions to unlock'); }
+          gateStatus.classList.toggle('ok', ok);
+          gateText.textContent = ok
+            ? 'Verified \u2014 the ' + label + ' button is unlocked.'
+            : 'Check both boxes to unlock the ' + label + ' button.';
+        }
+
+        function applyMode() {
+          var isLogin = mode === 'login';
+          title.textContent = isLogin ? 'Welcome back' : 'Create your account';
+          sub.textContent = isLogin
+            ? 'Enter your email and password, verify you\u2019re 18+ and agree to the terms, and the Log in button unlocks.'
+            : 'Pick an email and a password with 8 or more characters, then verify you\u2019re 18+ and agree to the terms to unlock Create account.';
+          submitText.textContent = isLogin ? 'Log in' : 'Create account';
+          switchBtn.textContent = isLogin ? 'Sign up' : 'Log in';
+          modeNote.textContent = isLogin
+            ? 'No account yet? Tap Sign up to open the sign up form.'
+            : 'Already have an account? Tap Log in to go back.';
+          pwHint.hidden = isLogin;
+          pwEl.setAttribute('autocomplete', isLogin ? 'current-password' : 'new-password');
+          refreshGate();
+        }
+
+        function openForm(nextMode) {
+          mode = nextMode;
+          setError('');
+          applyMode();
+          btnRow.hidden = true;
+          formWrap.hidden = false;
+          openLogin.setAttribute('aria-expanded', 'true');
+          openSignup.setAttribute('aria-expanded', 'true');
+          emailEl.focus();
+        }
+
+        function closeForm() {
+          formWrap.hidden = true;
+          btnRow.hidden = false;
+          openLogin.setAttribute('aria-expanded', 'false');
+          openSignup.setAttribute('aria-expanded', 'false');
+          setError('');
+        }
+
+        openLogin.addEventListener('click', function () { openForm('login'); });
+        openSignup.addEventListener('click', function () { openForm('signup'); });
+        closeBtn.addEventListener('click', closeForm);
+        switchBtn.addEventListener('click', function () {
+          mode = mode === 'login' ? 'signup' : 'login';
+          setError('');
+          applyMode();
+        });
+
+        ageEl.addEventListener('change', refreshGate);
+        termsEl.addEventListener('change', refreshGate);
+
+        termsToggle.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          var show = termsPanel.hidden;
+          termsPanel.hidden = !show;
+          termsToggle.setAttribute('aria-expanded', show ? 'true' : 'false');
+        });
+
+        eyeBtn.addEventListener('click', function () {
+          var show = pwEl.type === 'password';
+          pwEl.type = show ? 'text' : 'password';
+          eyeBtn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+        });
+
+        function signIn(email, justCreated) {
+          currentEmail = email;
+          avatarEl.textContent = email.trim().charAt(0).toUpperCase() || 'U';
+          userEmailEl.textContent = email;
+          userMetaEl.textContent = 'Super Muse account \u00b7 signed in on this page';
+          createdEl.hidden = !justCreated;
+          loggedOut.hidden = true;
+          loggedIn.hidden = false;
+        }
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          setError('');
+          if (!verified()) { setError('Confirm you are 18 or older and agree to the Terms & Conditions to unlock the button.'); return; }
+          var email = emailEl.value.trim();
+          var pw = pwEl.value;
+          if (!email) { setError('Enter your email.'); return; }
+          if (mode === 'signup') {
+            if (pw.length < 8) { setError('Password needs at least 8 characters.'); return; }
+            if (accounts[email.toLowerCase()]) { setError('An account with that email already exists on this page. Tap Log in instead.'); return; }
+            accounts[email.toLowerCase()] = pw;
+            signIn(email, true);
+          } else {
+            if (!pw) { setError('Enter your password.'); return; }
+            var stored = accounts[email.toLowerCase()];
+            if (!stored) { setError('No account found for that email on this page yet. Tap Sign up to create one.'); return; }
+            if (stored !== pw) { setError('Login failed. Check your email and password.'); return; }
+            signIn(email, false);
+          }
+        });
+
+        logoutBtn.addEventListener('click', function () {
+          currentEmail = '';
+          emailEl.value = '';
+          pwEl.value = '';
+          pwEl.type = 'password';
+          ageEl.checked = false;
+          termsEl.checked = false;
+          termsPanel.hidden = true;
+          termsToggle.setAttribute('aria-expanded', 'false');
+          setError('');
+          mode = 'login';
+          applyMode();
+          loggedIn.hidden = true;
+          loggedOut.hidden = false;
+          closeForm();
+        });
+
+        applyMode();
+      })();
+    </script>
+  </body>
+</html>

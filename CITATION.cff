@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use payday-lyrics-space, please cite it as below."
+type: software
+title: payday-lyrics-space
+version: 0.1.0
+date-released: 2026-12-10
+abstract: "Backup snapshot of the PAYDAY Lyrics space (slug payday-lyrics), saved Dec 10 2026."
+authors:
+  - name: MuseAiBot
+    affiliation: Muse AI
+repository-code: "https://github.com/MuseAiBot/payday-lyrics-space"
+url: "https://museaibot.github.io/payday-lyrics-space/"
+license: MIT
+keywords:
+  - museai
+  - museaibot

@@ -2,7 +2,6 @@
 
 # payday-lyrics-space
 
-![payday-lyrics-space](assets/hero.svg)
 
 Backup snapshot of the PAYDAY Lyrics space (slug payday-lyrics), saved Dec 10 2026.
 

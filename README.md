@@ -18,4 +18,3 @@ This is a Muse AI project by MuseAiBot. See the live page at https://museaibot.g
 - `CONTRIBUTING.md` — how to contribute.
 - `CITATION.cff` — how to cite this project.
 - `SECURITY.md` — how to report a vulnerability.
-- `assets/hero.svg` — the hero image for this page.
